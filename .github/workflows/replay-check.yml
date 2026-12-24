@@ -10,7 +10,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Replay heads-up NLHE hands (strict: fails on gaps or inconsistencies)
+      - name: "Replay heads-up NLHE hands (strict: fails on gaps or inconsistencies)"
         run: |
           for f in $(git ls-files '*human.jsonl' '*human.jsonl.gz'); do
             echo "== $f"
