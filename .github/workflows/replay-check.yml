@@ -1,0 +1,25 @@
+name: replay-check
+on:
+  push:
+  pull_request:
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Replay heads-up NLHE hands (reports logging gaps, fails on inconsistencies)
+        run: |
+          for f in $(git ls-files '*human.jsonl'); do
+            echo "== $f"
+            python scripts/check_replay.py "$f" --list "replay_report_$(basename $(dirname $f)).tsv"
+          done
+      - name: Keep the list of hands that could not be replayed
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: replay-report
+          path: replay_report_*.tsv
+          if-no-files-found: ignore
