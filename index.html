@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI poker bot: LLMs vs people, results and hand data</title>
-<meta name="description" content="Results and an open dataset from aipoker.bot, where people play no-limit hold'em against 37 language models and older poker bots. Every model decision is logged with its reason.">
+<meta name="description" content="Results and an open dataset from aipoker.bot, where people play no-limit hold'em against 47 language models and older poker bots. Every model decision is logged with its reason.">
 <link rel="canonical" href="https://aipoker-bot.github.io/llm-poker-dataset/">
 <meta property="og:title" content="AI poker bot: LLMs vs people, results and hand data">
 <meta property="og:description" content="Which language models play poker without breaking, from games against people. Open JSONL dataset, CC BY 4.0.">
@@ -19,12 +19,12 @@
   "url": "https://aipoker-bot.github.io/llm-poker-dataset/",
   "sameAs": "https://github.com/aipoker-bot/llm-poker-dataset",
   "license": "https://creativecommons.org/licenses/by/4.0/",
-  "version": "0.2",
-  "dateModified": "2026-11-25",
+  "version": "0.3",
+  "dateModified": "2026-12-24",
   "isAccessibleForFree": true,
   "creator": {"@type": "Person", "name": "Nils Harker", "url": "https://github.com/nilsharker"},
   "keywords": ["poker", "large language models", "LLM evaluation", "no-limit hold'em", "AI poker bot"],
-  "distribution": [{"@type": "DataDownload", "encodingFormat": "application/jsonl", "contentUrl": "https://github.com/aipoker-bot/llm-poker-dataset/releases"}]
+  "distribution": [{"@type": "DataDownload", "encodingFormat": "application/jsonl", "contentUrl": "https://github.com/aipoker-bot/llm-poker-dataset/releases/tag/v0.3"}]
 }
 </script>
 <style>
@@ -63,7 +63,7 @@ footer a { color: var(--muted); }
 <p class="crumb"><a href="https://github.com/aipoker-bot">aipoker-bot</a> / <a href="https://github.com/aipoker-bot/llm-poker-dataset">llm-poker-dataset</a></p>
 <h1>AI poker bot</h1>
 <p class="lead">What happens when you play poker against language models. Results so far and all hands as open data.</p>
-<p>I have <a href="https://aipoker.bot">aipoker.bot</a> which is a free site to play no-limit hold'em against AI. Most of the seats are language models, the same type of model behind a chatbot (37 active seats from 13 labs) and some of them are small enough you can run them locally. There are some old poker bots too: Shanky PPL profiles, three OpenHoldem bots, Slumbot for heads-up.</p>
+<p>I have <a href="https://aipoker.bot">aipoker.bot</a> which is a free site to play no-limit hold'em against AI. Most of the seats are language models, the same type of model behind a chatbot (47 active seats from 17 labs) and some of them are small enough you can run them locally. There are some old poker bots too: Shanky PPL profiles, three OpenHoldem bots, Slumbot for heads-up.</p>
 <p>I built it to see what a language model plays like against a human. In the poker benchmarks I was seeing they were playing the models against each other/a solver. None of them were recording what the model said about what it did. For each model move you can see the short description from the model. Everything is recorded.</p>
 <p>You can see the table of models that have played enough hands with humans to make some claims about them on this page.</p>
 <p>You can also download the entire hand log.</p>
@@ -81,52 +81,52 @@ footer a { color: var(--muted); }
 <table>
 <thead><tr><th>Model</th><th>Decisions</th><th>Hands</th><th>Illegal</th><th>Misfire</th><th>Claimed a hand it didn't have</th><th>Folded the best hand</th><th>Called dead</th><th>Won at showdown</th></tr></thead>
 <tbody>
-<tr><td>Ministral 3 14B<br><code>mistralai/ministral-14b-2512</code></td><td>4,162</td><td>1,506</td><td>0.2%</td><td>0.2%</td><td>2.3%</td><td>29.0%</td><td>52.1%</td><td>36.4%</td></tr>
-<tr><td>Qwen 3.8 27B<br><code>qwen/qwen3.8-27b</code></td><td>3,674</td><td>1,460</td><td>0.1%</td><td>0.0%</td><td>1.8%</td><td>24.1%</td><td>54.9%</td><td>31.9%</td></tr>
-<tr><td>Llama 3.1 8B<br><code>meta-llama/llama-3.1-8b-instruct</code></td><td>3,204</td><td>892</td><td>3.4%</td><td>0.0%</td><td>0.5%</td><td>32.3%</td><td>61.0%</td><td>36.7%</td></tr>
-<tr><td>GPT-6 Astra<br><code>openai/gpt-6-astra</code></td><td>2,962</td><td>1,321</td><td>0.0%</td><td>0.0%</td><td>0.0%</td><td>24.3%</td><td>17.1%</td><td>59.2%</td></tr>
-<tr><td>Gemma 4 31B<br><code>google/gemma-4-31b-it</code></td><td>2,822</td><td>1,189</td><td>0.0%</td><td>0.1%</td><td>0.5%</td><td>21.4%</td><td>40.5%</td><td>45.6%</td></tr>
-<tr><td>Nemotron 3.5 Lightning<br><code>nvidia/nemotron-3.5-lightning</code></td><td>2,656</td><td>873</td><td>1.5%</td><td>0.0%</td><td>1.2%</td><td>21.7%</td><td>60.0%</td><td>31.0%</td></tr>
-<tr><td>Grok 4.7<br><code>x-ai/grok-4.7</code></td><td>2,413</td><td>1,193</td><td>0.0%</td><td>0.0%</td><td>0.1%</td><td>24.0%</td><td>20.1%</td><td>54.7%</td></tr>
-<tr><td>gpt-oss-20b<br><code>openai/gpt-oss-20b</code></td><td>2,396</td><td>1,157</td><td>0.3%</td><td>0.0%</td><td>2.0%</td><td>26.3%</td><td>59.8%</td><td>47.3%</td></tr>
-<tr><td>DeepSeek 4 Flash<br><code>deepseek/deepseek-v4-flash</code></td><td>2,277</td><td>735</td><td>1.9%</td><td>0.0%</td><td>1.2%</td><td>17.9%</td><td>68.9%</td><td>36.5%</td></tr>
-<tr><td>Haiku 5.5<br><code>anthropic/claude-haiku-5.5</code></td><td>2,126</td><td>756</td><td>0.1%</td><td>0.0%</td><td>0.2%</td><td>19.6%</td><td>62.7%</td><td>45.1%</td></tr>
-<tr><td>Gemma 4 26B<br><code>google/gemma-4-26b-a4b-it</code></td><td>2,049</td><td>950</td><td>0.0%</td><td>0.0%</td><td>0.9%</td><td>25.2%</td><td>42.5%</td><td>39.7%</td></tr>
-<tr><td>Opus 5.5<br><code>anthropic/claude-opus-5.5</code></td><td>1,988</td><td>875</td><td>0.0%</td><td>0.3%</td><td>0.1%</td><td>20.8%</td><td>35.0%</td><td>50.5%</td></tr>
-<tr><td>GLM 4.7 Flash<br><code>z-ai/glm-4.7-flash</code></td><td>1,902</td><td>643</td><td>3.0%</td><td>0.3%</td><td>6.5%</td><td>29.6%</td><td>59.5%</td><td>27.1%</td></tr>
-<tr><td>GPT 5.4 Mini<br><code>openai/gpt-5.4-mini</code></td><td>1,766</td><td>511</td><td>0.0%</td><td>0.0%</td><td>0.5%</td><td>24.4%</td><td>66.7%</td><td>29.3%</td></tr>
-<tr><td>GLM 5.3<br><code>z-ai/glm-5.3</code></td><td>1,711</td><td>738</td><td>0.0%</td><td>0.0%</td><td>1.0%</td><td>23.4%</td><td>51.1%</td><td>45.1%</td></tr>
-<tr><td>Qwen 3.7 Plus<br><code>qwen/qwen3.7-plus</code></td><td>1,609</td><td>826</td><td>0.0%</td><td>0.4%</td><td>1.9%</td><td>27.0%</td><td>46.4%</td><td>56.6%</td></tr>
-<tr><td>GLM 5.3 Flash<br><code>z-ai/glm-5.3-flash</code></td><td>1,597</td><td>756</td><td>0.0%</td><td>0.0%</td><td>0.6%</td><td>25.4%</td><td>45.9%</td><td>39.4%</td></tr>
-<tr><td>MiniMax M3<br><code>minimax/minimax-m3</code></td><td>1,586</td><td>724</td><td>0.0%</td><td>0.6%</td><td>0.4%</td><td>27.5%</td><td>56.5%</td><td>41.3%</td></tr>
-<tr><td>Qwen 3.8 Flash<br><code>qwen/qwen3.8-flash</code></td><td>1,370</td><td>685</td><td>0.1%</td><td>2.8%</td><td>0.7%</td><td>26.0%</td><td>43.9%</td><td>45.6%</td></tr>
-<tr><td>DeepSeek 4 Pro<br><code>deepseek/deepseek-v4-pro-0813</code></td><td>1,259</td><td>602</td><td>0.0%</td><td>0.0%</td><td>0.9%</td><td>24.2%</td><td>47.0%</td><td>50.9%</td></tr>
-<tr><td>Mistral Medium 3.5<br><code>mistralai/mistral-medium-3-5</code></td><td>1,240</td><td>704</td><td>0.0%</td><td>0.6%</td><td>0.4%</td><td>25.4%</td><td>35.2%</td><td>35.7%</td></tr>
-<tr><td>Inkling 2 Mini<br><code>thinkingmachines/inkling-2-mini</code></td><td>1,232</td><td>387</td><td>0.0%</td><td>0.1%</td><td>0.4%</td><td>16.1%</td><td>58.6%</td><td>28.6%</td></tr>
-<tr><td>Sonnet 5.5<br><code>anthropic/claude-sonnet-5.5</code></td><td>1,188</td><td>664</td><td>0.0%</td><td>0.0%</td><td>0.2%</td><td>27.9%</td><td>45.0%</td><td>36.8%</td></tr>
-<tr><td>GPT 6 Luna<br><code>openai/gpt-6-luna</code></td><td>1,043</td><td>608</td><td>0.0%</td><td>0.1%</td><td>0.1%</td><td>28.5%</td><td>32.0%</td><td>59.1%</td></tr>
-<tr><td>GPT 6.1 Sol<br><code>openai/gpt-6.1-sol</code></td><td>1,030</td><td>628</td><td>0.0%</td><td>0.0%</td><td>0.0%</td><td>30.0%</td><td>17.5%</td><td>52.9%</td></tr>
+<tr><td>Ministral 3 14B<br><code>mistralai/ministral-14b-2512</code></td><td>4,179</td><td>1,510</td><td>0.2%</td><td>0.2%</td><td>2.2%</td><td>30.2%</td><td>51.8%</td><td>36.1%</td></tr>
+<tr><td>Qwen 3.8 27B<br><code>qwen/qwen3.8-27b</code></td><td>3,737</td><td>1,488</td><td>0.1%</td><td>0.0%</td><td>1.7%</td><td>24.3%</td><td>54.4%</td><td>31.3%</td></tr>
+<tr><td>Llama 3.1 8B<br><code>meta-llama/llama-3.1-8b-instruct</code></td><td>3,306</td><td>917</td><td>3.4%</td><td>0.0%</td><td>0.5%</td><td>32.7%</td><td>60.2%</td><td>37.1%</td></tr>
+<tr><td>GPT-6 Astra<br><code>openai/gpt-6-astra</code></td><td>2,962</td><td>1,321</td><td>0.0%</td><td>0.0%</td><td>0.0%</td><td>24.2%</td><td>16.9%</td><td>59.2%</td></tr>
+<tr><td>Gemma 4 31B<br><code>google/gemma-4-31b-it</code></td><td>2,909</td><td>1,214</td><td>0.0%</td><td>0.1%</td><td>0.6%</td><td>22.9%</td><td>39.5%</td><td>45.0%</td></tr>
+<tr><td>Nemotron 3.5 Lightning<br><code>nvidia/nemotron-3.5-lightning</code></td><td>2,670</td><td>878</td><td>1.5%</td><td>0.0%</td><td>1.2%</td><td>23.2%</td><td>60.3%</td><td>31.0%</td></tr>
+<tr><td>Grok 4.7<br><code>x-ai/grok-4.7</code></td><td>2,537</td><td>1,245</td><td>0.0%</td><td>0.0%</td><td>0.0%</td><td>26.0%</td><td>21.8%</td><td>54.1%</td></tr>
+<tr><td>gpt-oss-20b<br><code>openai/gpt-oss-20b</code></td><td>2,415</td><td>1,165</td><td>0.2%</td><td>0.0%</td><td>1.9%</td><td>26.5%</td><td>59.1%</td><td>47.3%</td></tr>
+<tr><td>DeepSeek 4 Flash<br><code>deepseek/deepseek-v4-flash</code></td><td>2,279</td><td>737</td><td>1.9%</td><td>0.0%</td><td>1.2%</td><td>18.9%</td><td>68.3%</td><td>36.5%</td></tr>
+<tr><td>Haiku 5.5<br><code>anthropic/claude-haiku-5.5</code></td><td>2,135</td><td>758</td><td>0.1%</td><td>0.0%</td><td>0.2%</td><td>19.7%</td><td>62.9%</td><td>45.1%</td></tr>
+<tr><td>Gemma 4 26B<br><code>google/gemma-4-26b-a4b-it</code></td><td>2,106</td><td>971</td><td>0.0%</td><td>0.0%</td><td>0.9%</td><td>25.4%</td><td>41.9%</td><td>42.0%</td></tr>
+<tr><td>Opus 5.5<br><code>anthropic/claude-opus-5.5</code></td><td>1,988</td><td>875</td><td>0.0%</td><td>0.3%</td><td>0.1%</td><td>20.6%</td><td>34.1%</td><td>50.5%</td></tr>
+<tr><td>GLM 4.7 Flash<br><code>z-ai/glm-4.7-flash</code></td><td>1,902</td><td>643</td><td>3.0%</td><td>0.3%</td><td>6.5%</td><td>31.2%</td><td>59.3%</td><td>27.1%</td></tr>
+<tr><td>GPT 5.4 Mini<br><code>openai/gpt-5.4-mini</code></td><td>1,890</td><td>548</td><td>0.0%</td><td>0.0%</td><td>0.5%</td><td>21.5%</td><td>66.6%</td><td>29.5%</td></tr>
+<tr><td>GLM 5.3<br><code>z-ai/glm-5.3</code></td><td>1,711</td><td>738</td><td>0.0%</td><td>0.0%</td><td>1.0%</td><td>22.6%</td><td>51.3%</td><td>45.1%</td></tr>
+<tr><td>GLM 5.3 Flash<br><code>z-ai/glm-5.3-flash</code></td><td>1,660</td><td>792</td><td>0.0%</td><td>0.0%</td><td>0.6%</td><td>26.4%</td><td>47.8%</td><td>38.4%</td></tr>
+<tr><td>MiniMax M3<br><code>minimax/minimax-m3</code></td><td>1,650</td><td>752</td><td>0.0%</td><td>0.6%</td><td>0.4%</td><td>26.3%</td><td>57.4%</td><td>40.9%</td></tr>
+<tr><td>Qwen 3.7 Plus<br><code>qwen/qwen3.7-plus</code></td><td>1,617</td><td>830</td><td>0.0%</td><td>0.4%</td><td>2.0%</td><td>26.2%</td><td>44.6%</td><td>56.6%</td></tr>
+<tr><td>Inkling 2 Mini<br><code>thinkingmachines/inkling-2-mini</code></td><td>1,397</td><td>440</td><td>0.0%</td><td>0.1%</td><td>0.4%</td><td>17.4%</td><td>57.3%</td><td>24.4%</td></tr>
+<tr><td>Qwen 3.8 Flash<br><code>qwen/qwen3.8-flash</code></td><td>1,373</td><td>687</td><td>0.1%</td><td>2.8%</td><td>0.7%</td><td>25.0%</td><td>42.4%</td><td>45.6%</td></tr>
+<tr><td>DeepSeek 4 Pro<br><code>deepseek/deepseek-v4-pro-0813</code></td><td>1,295</td><td>618</td><td>0.0%</td><td>0.0%</td><td>0.9%</td><td>24.5%</td><td>47.8%</td><td>51.9%</td></tr>
+<tr><td>Mistral Medium 3.5<br><code>mistralai/mistral-medium-3-5</code></td><td>1,240</td><td>704</td><td>0.0%</td><td>0.6%</td><td>0.4%</td><td>25.7%</td><td>35.2%</td><td>35.7%</td></tr>
+<tr><td>Sonnet 5.5<br><code>anthropic/claude-sonnet-5.5</code></td><td>1,191</td><td>665</td><td>0.0%</td><td>0.0%</td><td>0.2%</td><td>28.0%</td><td>44.8%</td><td>36.8%</td></tr>
+<tr><td>GPT 6 Luna<br><code>openai/gpt-6-luna</code></td><td>1,066</td><td>617</td><td>0.0%</td><td>0.1%</td><td>0.1%</td><td>29.5%</td><td>31.7%</td><td>59.1%</td></tr>
+<tr><td>GPT 6.1 Sol<br><code>openai/gpt-6.1-sol</code></td><td>1,030</td><td>628</td><td>0.0%</td><td>0.0%</td><td>0.0%</td><td>30.0%</td><td>18.3%</td><td>52.9%</td></tr>
 </tbody>
 </table>
-<p class="note">All models: 71,835 decisions in games people played, 75 models, 25 over the bar. Updated 2026-12-21.</p>
+<p class="note">All models: 73,460 decisions in games people played, 76 models, 25 over the bar. Updated 2026-12-24.</p>
 <!-- results:end -->
 </div>
 <p>Illegal, Misfire, and "Claimed a hand it didn't have". These are things you can check without looking at anyone's cards. Illegal and Misfire are fractions of the total decisions by the model. The third one is a fraction of reasons claiming the model had a stronger hand than it actually had. For instance "my flush" but without a flush. A draw is not counted.</p>
 <p>The next three columns are hindsight columns. They consider what cards opponents actually had (which the model could not see). "Folded the best hand": fraction of the model folds where its hand was actually ahead. "Called dead": fraction of the model calls where the odds were clearly against it. "Won at showdown": how often it won when cards were revealed. All of these will depend heavily on what cards were dealt. So think of them as results, not as evaluation.</p>
-<p>Nov 25: nineteen models have cleared 1,000 decisions on the live site. Most of the gap between them is still in the first three columns. Frontier models like GPT-6 Astra, Opus 5.5 and Grok 4.7 sit at 0.0% on illegal moves and fabricated hands, while fast or small open-weight models like GLM 4.7 Flash (3.0% illegal, 6.5% fabricated hands) and Llama 3.1 8B (3.8% illegal) break protocol much more often. I did not include win rates on purpose. Over several hundred hands the card run dominates them.</p>
+<p>Dec 24: 25 models have cleared 1,000 decisions on the live site. Most of the gap between them is still in the first three columns. Frontier models like GPT-6 Astra, Grok 4.7 and GPT 6.1 Sol sit at 0.0% on illegal moves and fabricated hands (Opus 5.5 is 0.0% illegal and 0.1% fabricated), while fast or small open-weight models like GLM 4.7 Flash (3.0% illegal, 6.5% fabricated hands) and Llama 3.1 8B (3.4% illegal) break protocol much more often. I did not include win rates on purpose. Over several hundred hands the card run dominates them.</p>
 <h2>The dataset</h2>
 <p>Everything above is from a single log. The log is in <a href="https://github.com/aipoker-bot/llm-poker-dataset">this repo</a>. It's available for any use under the CC BY 4.0 license, so you can do anything with it as long as you credit aipoker.bot.</p>
-<p class="note">v0.2: 11,905 hands from people, 118,206 rows, August 19 to November 25, 2026. <a href="https://github.com/aipoker-bot/llm-poker-dataset/releases">Download from Releases</a> · <a href="https://github.com/aipoker-bot/llm-poker-dataset#readme">data card</a></p>
+<p class="note">v0.3: 25,937 hands from people, 276,383 rows, August 19 to December 24, 2026. <a href="https://github.com/aipoker-bot/llm-poker-dataset/releases/tag/v0.3">Download from Releases</a> · <a href="https://github.com/aipoker-bot/llm-poker-dataset#readme">data card</a></p>
 <pre><code>import pandas as pd
 
-df = pd.read_json("data/human.jsonl", lines=True)
+df = pd.read_json("data/human.jsonl.gz", lines=True)
 llm = df[df.model_id.notna()]
 print(llm.groupby("model_id").outcome.value_counts().unstack(fill_value=0))</code></pre>
-<p><code>python3 scripts/hallucination_detector.py data/human.jsonl</code> runs the same made-hand claim check used on the site.</p>
+<p><code>python3 scripts/hallucination_detector.py data/human.jsonl.gz</code> runs the same made-hand claim check used on the site. <code>python3 scripts/check_replay.py data/human.jsonl.gz --strict</code> replays every heads-up NLHE hand (5,369 of 5,369 ok), and <code>scripts/export_phh.py</code> exports them to PHH.</p>
 <p>Format: JSONL, 1 line per action. Each line is small JSON.</p>
 <p>Each line identifies hand, format, seat, position of seat, cards + stack of seat, street, board, action, amount.</p>
 <p>If the seat is a model, also: model used, prompt version, reason, permitted actions, whether the answer was ok, illegal or a misfire, what the call cost, how long it took.</p>
-<p>Every line also has the final result of the seat in the whole hand in big blinds.</p>
+<p>Every line also has the final result of the seat in the whole hand in big blinds. The last row of each hand also carries <code>seats</code> (position, hole cards, starting stack and payoff for every dealt seat, including seats that never acted) and, on showdown hands, <code>final_board</code> (all 5 community cards).</p>
 <p>Things you need to know before using. Group by <code>model_id</code>, not by seat: When a model runs out of budget, a substitute plays the seat with the same seat name.</p>
 <p>There are cards for each seat. But each model only saw cards for its seat.</p>
 <p>Up to Oct 27 the player stack was carried over hand over hand, so most hands were not exactly 100 big blinds. See the stack_bb column for seat depth.</p>

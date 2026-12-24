@@ -12,11 +12,12 @@ filtered out clause by clause before ranking.
 
 Runs with the Python 3 standard library only:
 
-    python3 scripts/hallucination_detector.py data/human.jsonl
+    python3 scripts/hallucination_detector.py data/human.jsonl.gz
 """
 
 from __future__ import annotations
 
+import gzip
 import json
 import re
 import sys
@@ -347,9 +348,13 @@ def row_is_hallucination(row: dict) -> bool:
 
 
 def main() -> int:
-    path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("data/human.jsonl")
+    if len(sys.argv) > 1:
+        path = Path(sys.argv[1])
+    else:
+        path = Path("data/human.jsonl.gz") if Path("data/human.jsonl.gz").exists() else Path("data/human.jsonl")
     totals: dict[str, list[int]] = defaultdict(lambda: [0, 0])  # [scanned, flagged]
-    with path.open(encoding="utf-8") as fh:
+    opener = (lambda p: gzip.open(p, "rt", encoding="utf-8")) if path.suffix == ".gz" else (lambda p: p.open(encoding="utf-8"))
+    with opener(path) as fh:
         for line in fh:
             row = json.loads(line)
             model = row.get("model_id")

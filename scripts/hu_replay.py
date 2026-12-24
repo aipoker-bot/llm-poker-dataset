@@ -1,4 +1,4 @@
-"""Rules replay of heads-up NLHE hands in human.jsonl (standard library only).
+"""Rules replay of heads-up NLHE hands in human.jsonl(.gz) (standard library only).
 
 Shared by scripts/check_replay.py (CI report) and scripts/export_phh.py (PHH export).
 The log is never modified: every hand gets a status and, when complete, a replayed hand.
@@ -20,16 +20,21 @@ Statuses:
 - over_stack             a seat puts in more chips than its starting stack;
 - unknown_action         action other than fold / cc / raise.
 """
+import gzip
 import json
 from collections import OrderedDict
 
 BTN, BB = 1, 0  # seat index used here: 0 = BB, 1 = BTN/SB
 
 
+def _open_jsonl(path):
+    return gzip.open(path, "rt", encoding="utf-8") if str(path).endswith(".gz") else open(path, encoding="utf-8")
+
+
 def load_hu_hands(path):
     """hand id -> list of rows, for format == hu_nlhe, in file order."""
     hands = OrderedDict()
-    with open(path, encoding="utf-8") as f:
+    with _open_jsonl(path) as f:
         for line in f:
             if not line.strip():
                 continue
@@ -48,7 +53,15 @@ def replay(rows):
     first = {}
     for r in rows:
         first.setdefault(_seat(r), r)
+    for r in reversed(rows):
+        if r.get("seats"):
+            for srec in r["seats"]:
+                if srec.get("position"):
+                    first.setdefault(_seat(srec), srec)
+            break
     if len(first) < 2:
+        return "missing_seat_row", None
+    if any(r.get("stack_bb") is None or r.get("hole_cards") is None or r.get("payoff_bb") is None for r in first.values()):
         return "missing_seat_row", None
     stack = {s: int(round(r["stack_bb"] * 2)) for s, r in first.items()}
     cards = {s: list(r["hole_cards"]) for s, r in first.items()}
@@ -56,7 +69,8 @@ def replay(rows):
     if sum(net.values()) != 0:
         return "payoffs_not_zero_sum", None
     showdown = bool(rows[0].get("showdown"))
-    board = max((r["board"] for r in rows), key=len)
+    boards = [r["board"] for r in rows] + [r["final_board"] for r in rows if r.get("final_board")]
+    board = max(boards, key=len)
     if showdown and len(board) < 5:
         return "incomplete_board", None
 

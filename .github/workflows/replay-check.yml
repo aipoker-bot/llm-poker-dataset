@@ -10,11 +10,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Replay heads-up NLHE hands (reports logging gaps, fails on inconsistencies)
+      - name: Replay heads-up NLHE hands (strict: fails on gaps or inconsistencies)
         run: |
-          for f in $(git ls-files '*human.jsonl'); do
+          for f in $(git ls-files '*human.jsonl' '*human.jsonl.gz'); do
             echo "== $f"
-            python scripts/check_replay.py "$f" --list "replay_report_$(basename $(dirname $f)).tsv"
+            python scripts/check_replay.py "$f" --strict --list "replay_report_$(basename $(dirname $f)).tsv"
           done
       - name: Keep the list of hands that could not be replayed
         if: always()

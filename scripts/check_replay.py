@@ -1,6 +1,6 @@
-"""CI check: replay every heads-up NLHE hand in human.jsonl and report what can't be rebuilt.
+"""CI check: replay every heads-up NLHE hand in human.jsonl(.gz) and report what can't be rebuilt.
 
-    python scripts/check_replay.py data/human.jsonl [--list broken_hands.tsv] [--strict]
+    python scripts/check_replay.py data/human.jsonl.gz [--list broken_hands.tsv] [--strict]
 
 Never rewrites the data. Prints counts per status; with --list, writes one line per hand that is
 not "ok" (hand id <TAB> status). Exit code 1 only for real inconsistencies (payoffs, stacks,

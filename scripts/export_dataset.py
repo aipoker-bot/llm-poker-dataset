@@ -199,7 +199,19 @@ def main() -> int:
             if hu_bot:
                 payoff[hu_bot] = -end["payoff_bb"]
         info, stacks = seats_of(start), hand["stacks"]
-        for a in hand["actions"]:
+        hand_seats = [
+            {k: v for k, v in {
+                "seat": sk,
+                "position": at.get("position"),
+                "hole_cards": at.get("cards"),
+                "stack_bb": stacks[sk] / BB if sk in stacks else None,
+                "payoff_bb": payoff.get(sk),
+            }.items() if v is not None}
+            for sk, at in info.items()
+        ]
+        actions = hand["actions"]
+        last_idx = len(actions) - 1
+        for idx, a in enumerate(actions):
             llm = a.get("llm") or {}
             seat = a.get("bot_key") or a.get("who")
             if seat == "bot" and hu_bot:
@@ -228,6 +240,11 @@ def main() -> int:
                 "showdown": end.get("showdown"),
                 "payoff_bb": payoff.get(seat),
             }
+            if idx == last_idx:
+                if hand_seats:
+                    row["seats"] = hand_seats
+                if end.get("showdown") and board:
+                    row["final_board"] = board
             out.write(json.dumps({k: v for k, v in row.items() if v is not None},
                                  ensure_ascii=False) + "\n")
             n += 1
